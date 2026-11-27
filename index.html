@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>像素航线 · 游戏资源导航</title>
+<style>
+:root{--bg:#0a0d16;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--txt:#eef2ff;--dim:#8f9cbb;--pri:#7c5cff;--sec:#26d3ee;--acc:#ff5c8a;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -12%,rgba(124,92,255,.30),transparent 62%),radial-gradient(760px 520px at 92% -6%,rgba(38,211,238,.20),transparent 60%),radial-gradient(620px 420px at 55% 104%,rgba(255,92,138,.12),transparent 65%)}
+a{text-decoration:none;color:inherit}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:30;background:rgba(10,13,22,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:66px;gap:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.4px}
+.logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(124,92,255,.65))}
+.logo b{background:linear-gradient(100deg,#fff,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--dim)}
+.menu a{position:relative;transition:.25s}
+.menu a:hover{color:#fff}
+.menu a::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pri),var(--sec));transition:.3s}
+.menu a:hover::after{width:100%}
+.cta{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(100deg,var(--pri),#4f7cff);box-shadow:0 8px 22px -8px rgba(124,92,255,.9);transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(124,92,255,1)}
+.hero{padding:84px 0 34px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#c9c3ff;background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.35);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--sec);box-shadow:0 0 10px var(--sec);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.hero h1{font-size:clamp(30px,5.2vw,56px);line-height:1.14;font-weight:900;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--pri),var(--sec) 55%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);font-size:17px;max-width:540px;margin:18px auto 30px}
+.search{display:flex;align-items:center;gap:10px;max-width:540px;margin:0 auto;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;transition:.3s}
+.search:focus-within{border-color:rgba(124,92,255,.75);box-shadow:0 0 0 4px rgba(124,92,255,.14)}
+.search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:16px;padding:11px 0}
+.search input::placeholder{color:#6c789a}
+.search button{border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:#fff;padding:10px 20px;border-radius:999px;background:linear-gradient(100deg,var(--pri),#4f7cff);transition:.25s}
+.search button:hover{filter:brightness(1.15)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;font-size:13px}
+.tags a{color:var(--dim);padding:6px 14px;border:1px solid var(--line);border-radius:999px;transition:.25s}
+.tags a:hover{color:#fff;border-color:rgba(124,92,255,.6);background:rgba(124,92,255,.12)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 4px;padding:22px 12px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.stats b{display:block;font-size:23px;font-weight:800;background:linear-gradient(100deg,#fff,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:12.5px;color:var(--dim)}
+.sec{padding:32px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-head h2{font-size:21px;display:flex;align-items:center;gap:9px;letter-spacing:.3px}
+.sec-head h2 i{display:block;width:4px;height:18px;border-radius:2px;background:linear-gradient(var(--pri),var(--sec))}
+.sec-head span{font-size:13px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;overflow:hidden;transition:.32s cubic-bezier(.4,0,.2,1)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(124,92,255,.20),transparent 58%);opacity:0;transition:.32s}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.5);box-shadow:0 20px 42px -20px rgba(124,92,255,.8)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.28);margin-bottom:14px;transition:.3s}
+.card:hover .ico{transform:scale(1.08) rotate(-5deg);background:rgba(124,92,255,.3)}
+.card h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 u{text-decoration:none;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;color:#0a0d16;background:linear-gradient(100deg,var(--sec),#7ef0ff)}
+.card p{font-size:13.5px;color:var(--dim);line-height:1.6}
+#empty{display:none;text-align:center;color:var(--dim);font-size:14px;padding:40px 0}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 44px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px;color:var(--dim)}
+footer a:hover{color:#fff}
+@media(max-width:720px){.menu{display:none}.nav{height:60px}.cta{margin-left:auto}.hero{padding:54px 0 26px}.stats{grid-template-columns:repeat(2,1fr);gap:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.card{padding:16px}.ico{width:38px;height:38px;font-size:19px}.card h3{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="url(#lg)"/><path d="M10 9.2l5 2.8-5 2.8z" fill="#0a0d16"/><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#26d3ee"/></linearGradient></defs></svg><b>像素航线</b></a>
+<nav class="menu"><a href="#hot">平台入口</a><a href="#info">资讯社区</a><a href="#tools">实用工具</a></nav>
+<a class="cta" href="#">加入收藏</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="pill"><span class="dot"></span>今日已核验 12 个站点 · 全部可直达</div>
+<h1>找到属于你的<br><em>下一款神作</em></h1>
+<p>精选游戏平台、资讯媒体与实用工具，一个页面搞定开黑、查价、找攻略的全部需求。</p>
+<div class="search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+<input id="q" type="search" placeholder="搜索站点，比如 Steam、攻略、配置检测" aria-label="搜索站点">
+<button type="button">搜索</button>
+</div>
+<div class="tags"><a href="#hot">🎮 游戏平台</a><a href="#info">📰 资讯媒体</a><a href="#info">🧭 攻略社区</a><a href="#tools">📊 数据工具</a><a href="#tools">💻 配置检测</a></div>
+<div class="stats"><div><b>120+</b><span>收录站点</span></div><div><b>18</b><span>分类标签</span></div><div><b>每日</b><span>人工筛选</span></div><div><b>零</b><span>广告弹窗</span></div></div>
+</section>
+<section class="sec" id="hot">
+<div class="sec-head"><h2><i></i>平台与商店</h2><span>买游戏、领福利，从这几个入口开始</span></div>
+<div class="grid">
+<a class="card" href="#"><div class="ico">🎮</div><h3>Steam <u>必收</u></h3><p>全球最大 PC 游戏库，愿望单降价第一时间知道。</p></a>
+<a class="card" href="#"><div class="ico">🚀</div><h3>Epic Games</h3><p>每周限时免费游戏，白嫖党的快乐老家。</p></a>
+<a class="card" href="#"><div class="ico">🕹️</div><h3>小黑盒</h3><p>战绩查询、库存估值与热梗社区，国服玩家主场。</p></a>
+<a class="card" href="#"><div class="ico">🎯</div><h3>WeGame</h3><p>腾讯自营平台，独立游戏与联机作品专区。</p></a>
+</div>
+</section>
+<section class="sec" id="info">
+<div class="sec-head"><h2><i></i>资讯与社区</h2><span>新作情报、深度评测与老玩家聚集地</span></div>
+<div class="grid">
+<a class="card" href="#"><div class="ico">📰</div><h3>游民星空</h3><p>单机资讯、评测与攻略速递，更新最勤快。</p></a>
+<a class="card" href="#"><div class="ico">🎬</div><h3>机核 GCORES</h3><p>深度游戏文化、开发者电台与行业观察。</p></a>
+<a class="card" href="#"><div class="ico">🛰️</div><h3>IGN 中国</h3><p>全球新作第一手报道，评分与前瞻同步看。</p></a>
+<a class="card" href="#"><div class="ico">🧭</div><h3>NGA 玩家社区</h3><p>硬核攻略大本营，卡关的时候来这里准没错。</p></a>
+<a class="card" href="#"><div class="ico">🔥</div><h3>篝火营地</h3><p>新手友好的攻略库，覆盖主机与 PC 全平台。</p></a>
+<a class="card" href="#"><div class="ico">🐟</div><h3>游研社</h3><p>游戏历史考据与冷知识，看完总想再打一遍。</p></a>
+</div>
+</section>
+<section class="sec" id="tools">
+<div class="sec-head"><h2><i></i>实用工具</h2><span>查价、查时长、查配置，省下每一次纠结</span></div>
+<div class="grid">
+<a class="card" href="#"><div class="ico">📊</div><h3>SteamDB <u>好用</u></h3><p>价格历史与在线人数曲线，避开假折扣。</p></a>
+<a class="card" href="#"><div class="ico">⏱️</div><h3>HowLongToBeat</h3><p>通一款游戏要多久？先查时长再决定入手。</p></a>
+<a class="card" href="#"><div class="ico">💻</div><h3>Can You Run It</h3><p>一键检测电脑配置能否带得动目标游戏。</p></a>
+<a class="card" href="#"><div class="ico">🎨</div><h3>高清游戏壁纸</h3><p>精选插画与原画合集，桌面也要有排面。</p></a>
+</div>
+</section>
+<p id="empty">没有找到相关站点，换个关键词试试吧 🙈</p>
+</main>
+<footer class="wrap"><span>© 2025 像素航线 · 收录站点均为第三方，本站仅作导航整理</span><span><a href="#">意见反馈</a> · <a href="#">收录申请</a> · <a href="#">返回顶部</a></span></footer>
+<script>
+var q=document.getElementById('q'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){var m=c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=m?'':'none';if(m)n++;});
+empty.style.display=n?'none':'block';});
+</script>
+</body>
+</html>
